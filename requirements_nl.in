@@ -8,7 +8,7 @@ whitenoise~=6.2  # manages static assets
 notifications-python-client~=12.1
 
 # Run `make bump-utils` to update to the latest version
-notifications-utils @ git+https://github.com/Worth-NL/notifynl-utils.git@102.0.4
+notifications-utils @ git+https://github.com/Worth-NL/notifynl-utils.git@102.0.6
 
 git+https://github.com/alphagov/gds_metrics_python.git@6f1840a57b6fb1ee40b7e84f2f18ec229de8aa72
 
@@ -16,8 +16,4 @@ notifynl-frontend-jinja @ git+https://github.com/Worth-NL/LandRegistry-frontend-
 sentry-sdk[flask]~=2.63
 
 # [NOTIFYNL] vulnerability patches
-mistune>=3.3.0
 pyjwt>=2.15.0
-pypdf>=6.16.1
-requests>=2.33.0
-urllib3>=2.8.0
