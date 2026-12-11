@@ -17,3 +17,17 @@ def test_email_address_form_validates(client, email_address, error):
     form.validate()
 
     assert form.email_address.errors == [error]
+
+
+@pytest.mark.parametrize("token", [{}, {"csrf_token": "not a token"}])
+def test_a_missing_or_wrong_form_token_is_explained_in_dutch(app_, token):
+    app_.config["WTF_CSRF_ENABLED"] = True
+    try:
+        with app_.test_request_context(method="POST", data={"email_address": "test@example.com", **token}):
+            form = EmailAddressForm()
+
+            assert not form.validate_on_submit()
+    finally:
+        app_.config["WTF_CSRF_ENABLED"] = False
+
+    assert form.errors == {"csrf_token": ["Uw sessie is verlopen. Probeer het opnieuw."]}

@@ -39,3 +39,11 @@ def test_csrf_error_returns_400_status_code_and_500_error_page(
 
     page = BeautifulSoup(response.data.decode("utf-8"), "html.parser")
     assert normalize_spaces(page.h1.text) == "Sorry, er is een probleem met de dienst"
+
+
+def test_pages_are_marked_as_dutch_with_a_dutch_skip_link(client):
+    response = client.get("/not-a-real-page")
+
+    page = BeautifulSoup(response.data.decode("utf-8"), "html.parser")
+    assert page.html["lang"] == "nl"
+    assert page.select_one(".govuk-skip-link").text.strip() == "Ga naar de hoofdinhoud"

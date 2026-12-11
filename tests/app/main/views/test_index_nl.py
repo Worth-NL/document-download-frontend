@@ -412,7 +412,7 @@ def test_confirm_email_address_page_shows_an_error_if_the_email_address_is_inval
     assert normalize_spaces(page.select_one(".govuk-error-summary__list").text) == "Geen geldig e-mailadres"
 
     # Error above the form input
-    assert normalize_spaces(page.select_one("#email_address-error").text) == "Error: Geen geldig e-mailadres"
+    assert normalize_spaces(page.select_one("#email_address-error").text) == "Fout: Geen geldig e-mailadres"
 
 
 def test_confirm_email_address_page_shows_error_if_wrong_email_address(
@@ -501,7 +501,7 @@ def test_confirm_email_address_page_shows_429_error_page_if_auth_rate_limited(
     assert normalize_spaces(page.title.text) == "Kan document niet openen – NotifyNL"
     assert normalize_spaces(page.h1.text) == "Kan document niet openen"
 
-    assert page.find("a", string="Ga terug naar bevestig uw e-mailadres").get("href") == (
+    assert page.find("a", string="Ga terug naar de pagina ‘Bevestig uw e-mailadres’").get("href") == (
         "http://document-download-frontend.gov/"
         f"d/{uuid_to_base64(service_id)}/{uuid_to_base64(document_id)}/confirm-email-address?key=1234"
     )
