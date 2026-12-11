@@ -8,9 +8,11 @@ from wtforms import StringField, ValidationError
 from wtforms.validators import DataRequired
 
 from app.overrides_nl.copy import (
+    CSRF_ERROR_MESSAGE,
     EMAIL_ADDRESS_INVALID_MESSAGE,
     EMAIL_ADDRESS_LABEL,
     EMAIL_ADDRESS_REQUIRED_MESSAGE,
+    FIELD_ERROR_PREFIX,
 )
 
 
@@ -30,7 +32,7 @@ class ValidEmail:
 class EmailAddressField(StringField):
     def widget(self, field, **kwargs):
         if field.errors:
-            error_message = {"text": field.errors[0]}
+            error_message = {"text": field.errors[0], "visuallyHiddenText": FIELD_ERROR_PREFIX}
         else:
             error_message = None
 
@@ -56,3 +58,11 @@ class EmailAddressForm(Form):
         validators=[DataRequired(EMAIL_ADDRESS_REQUIRED_MESSAGE), ValidEmail()],
         filters=[strip_all_whitespace],
     )
+
+    def validate(self, *args, **kwargs):
+        valid = super().validate(*args, **kwargs)
+        # Flask-WTF words its token errors in English
+        csrf_token = self._fields.get("csrf_token")
+        if csrf_token and csrf_token.errors:
+            csrf_token.errors = [CSRF_ERROR_MESSAGE]
+        return valid

@@ -10,7 +10,10 @@ EMAIL_ADDRESS_LABEL = "E-mailadres"
 EMAIL_ADDRESS_REQUIRED_MESSAGE = "Vul uw e-mailadres in"
 EMAIL_ADDRESS_INVALID_MESSAGE = "Geen geldig e-mailadres"
 
-CONFIRM_EMAIL_PAGE_NAME = "bevestig uw e-mailadres"
+FIELD_ERROR_PREFIX = "Fout"
+CSRF_ERROR_MESSAGE = "Uw sessie is verlopen. Probeer het opnieuw."
+
+CONFIRM_EMAIL_PAGE_NAME = "de pagina ‘Bevestig uw e-mailadres’"
 
 
 def email_mismatch_error(service_name):

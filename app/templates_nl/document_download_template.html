@@ -1,6 +1,15 @@
 {% extends "govuk_frontend_jinja/template-nl.html" %}
+{%- from "govuk_frontend_jinja/components/skip-link/macro.html" import govukSkipLink -%}
 
 {% set cspNonce = request.csp_nonce %}
+{% set htmlLang = "nl" %}
+
+{% block skipLink %}
+  {{ govukSkipLink({
+    "href": "#main-content",
+    "text": "Ga naar de hoofdinhoud"
+  }) }}
+{% endblock %}
 
 {# Drives the shared NL header and footer in template-nl.html. No homepageUrl is
    passed, so the header renders as unlinked branding -- this app is reached from
